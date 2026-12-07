@@ -118,10 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            const rotX = ((y / rect.height) - 0.5) * -8;
-            const rotY = ((x / rect.width) - 0.5) * 8;
-            card.style.setProperty('--mx', `${x}px`);
-            card.style.setProperty('--my', `${y}px`);
+            const rotX = ((y / rect.height) - 0.5) * -7;
+            const rotY = ((x / rect.width) - 0.5) * 7;
             card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
         });
         card.addEventListener('mouseleave', () => {
@@ -196,18 +194,26 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') closeModal();
     });
 
-    const copyBtn = document.getElementById('copyDiscordBtn');
-    copyBtn?.addEventListener('click', async () => {
-        const tag = copyBtn.dataset.discord || 'darkflux0979';
-        try {
-            await navigator.clipboard.writeText(tag);
-            copyBtn.textContent = `Copié : ${tag}`;
-            setTimeout(() => {
-                copyBtn.textContent = `Discord : ${tag} (Copier)`;
-            }, 1800);
-        } catch {
-            copyBtn.textContent = `Discord : ${tag}`;
-        }
+    const toast = document.getElementById('copyToast');
+    let toastTimer = null;
+    const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    };
+
+    document.querySelectorAll('.copy-discord').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const id = btn.dataset.discord || 'darkflux0979';
+            try {
+                await navigator.clipboard.writeText(id);
+                showToast('Identifiant Discord copié dans le presse-papiers');
+            } catch {
+                showToast('Impossible de copier automatiquement');
+            }
+        });
     });
 
     const glassBtn = document.getElementById('glassToggle');

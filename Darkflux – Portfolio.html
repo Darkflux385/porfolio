@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darkflux – Portfolio</title>
+<style>
+:root{--bg:#0b0b14;--card2:#161628;--txt:#e8e8f5;--mut:#9a9ab5;--a:#7c5cff;--b:#00e0c6;--bd:#26263f;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f5f5fc;--card2:#fff;--txt:#17172b;--mut:#5b5b78;--bd:#dcdcf0;color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden;transition:background .4s}
+#bg{position:fixed;inset:0;z-index:-1}
+.glow{position:fixed;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,var(--a),transparent 70%);opacity:.18;pointer-events:none;transform:translate(-50%,-50%);z-index:-1;left:50%;top:30%}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:20}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;padding-top:calc(14px + env(safe-area-inset-top,0px));backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--bd);z-index:10}
+nav b{font-size:1.2rem;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav div{display:flex;align-items:center}
+nav a{color:var(--mut);text-decoration:none;margin-left:20px;font-size:.95rem;transition:.3s}
+nav a:hover{color:var(--b)}
+#theme{margin-left:20px;background:var(--card2);border:1px solid var(--bd);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;transition:.3s}
+#theme:hover{transform:rotate(25deg) scale(1.1);border-color:var(--b)}
+section,.hero{max-width:1000px;margin:auto;padding:90px 5vw}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.tag{color:var(--b);font-weight:600;animation:up .8s both}
+h1{font-size:clamp(3rem,10vw,6rem);line-height:1.1;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s .15s both,flow 5s linear infinite}
+h2{font-size:clamp(1.3rem,4vw,2rem);margin:10px 0;animation:up .8s .3s both}
+.cur{display:inline-block;width:3px;height:1.2em;background:var(--b);margin-left:4px;vertical-align:middle;animation:blink 1s infinite}
+.hero p.d{color:var(--mut);max-width:560px;animation:up .8s .45s both}
+.btn{display:inline-block;margin-top:26px;padding:13px 28px;border-radius:50px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-decoration:none;font-weight:700;width:fit-content;transition:.3s;animation:up .8s .6s both}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 30px #7c5cff66}
+h3.t{font-size:2rem;margin-bottom:28px}
+h3.t span{color:var(--a)}
+.ab{color:var(--mut);max-width:680px;margin-bottom:14px}.ab b{color:var(--txt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{position:relative;overflow:hidden;cursor:pointer;background:var(--card2);border:1px solid var(--bd);border-radius:20px;padding:26px;transition:transform .15s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#7c5cff33,transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover{border-color:var(--a);box-shadow:0 15px 40px #7c5cff22}
+.card:hover::before{opacity:1}
+.card.soon{cursor:default;border-style:dashed;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card .i{font-size:2.4rem;display:inline-block;transition:.4s}
+.card:hover .i{transform:scale(1.2) rotate(-8deg)}
+.card h4{margin:8px 0 6px;font-size:1.2rem}
+.card p{color:var(--mut);font-size:.93rem}
+.chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.75rem;padding:3px 10px;border-radius:20px;border:1px solid var(--bd);color:var(--b)}
+.lk{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.lk a,.lk em{font-size:.82rem;font-style:normal;padding:7px 14px;border-radius:50px;border:1px solid var(--bd);color:var(--txt);text-decoration:none;transition:.3s}
+.lk a:hover{border-color:var(--b);color:var(--b);transform:translateY(-2px)}
+.lk em{color:var(--mut);border-style:dashed}
+.more{display:block;margin-top:12px;color:var(--a);font-size:.8rem}
+.sk{margin-bottom:18px}
+.sk div.l{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:6px}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:24px}
+.stats b{font-size:2rem;color:var(--b);display:block}
+.stats small{color:var(--mut)}
+#contact{text-align:center}
+.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.links a{padding:12px 24px;border:1px solid var(--bd);border-radius:50px;color:var(--txt);text-decoration:none;transition:.3s;background:var(--card2)}
+.links a:hover{border-color:var(--b);color:var(--b);transform:translateY(-4px)}
+footer{text-align:center;color:var(--mut);padding:30px;font-size:.85rem}
+#modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:30;padding:20px}
+#modal.on{opacity:1;pointer-events:auto}
+.box{position:relative;background:var(--card2);border:1px solid var(--bd);border-radius:22px;padding:30px;max-width:460px;width:100%;transform:scale(.9);transition:.3s}
+#modal.on .box{transform:none}
+.box .i{font-size:2.6rem}.box h4{font-size:1.4rem;margin:6px 0}.box p{color:var(--mut)}
+.x{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--mut);font-size:1.3rem;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,100px);background:var(--card2);border:1px solid var(--b);padding:12px 22px;border-radius:50px;transition:.4s;z-index:40;font-size:.9rem}
+#toast.on{transform:translate(-50%,0)}
+#top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:15}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{transform:translateY(-4px)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes flow{to{background-position:200%}}
+@media(max-width:600px){nav div a:nth-child(n+3){display:none}}
+</style>
+</head>
+<body>
+<div id="pg"></div>
+<canvas id="bg"></canvas>
+<div class="glow" id="glow"></div>
+
+<nav>
+  <b>Darkflux</b>
+  <div><a href="#about">À propos</a><a href="#projects">Projets</a><a href="#skills">Compétences</a><a href="#contact">Contact</a><button id="theme" aria-label="Changer de thème">🌙</button></div>
+</nav>
+
+<header class="hero">
+  <p class="tag">👋 Salut, moi c’est</p>
+  <h1>Darkflux</h1>
+  <h2>Je crée <span id="typed"></span><i class="cur"></i></h2>
+  <p class="d">Développeur passionné, je construis des jeux Roblox, des bots Discord, des applis mobiles et des sites web.</p>
+  <a class="btn" href="#projects">Voir mes projets</a>
+</header>
+
+<section id="about" class="rv">
+  <h3 class="t">À <span>propos</span></h3>
+  <p class="ab">Moi, c’est <b>Darkflux</b>, développeur passionné qui crée en solo. Roblox est ma base : je construis un escape game de frappe avec son propre panneau d’administration, et je n’arrête plus de lancer de nouveaux projets.</p>
+  <p class="ab">Je fais aussi des bots Discord (modération, tickets, logs, suggestions, surveillance), des applis mobiles comme Countdown, et des sites pleins de couleurs et d’animations : QR codes, tirages au sort, comptes à rebours…</p>
+  <p class="ab">Ma méthode : tester, ajuster, recommencer jusqu’à ce que ça fonctionne vraiment comme je l’imagine. J’aime les interfaces vivantes et colorées, et les projets qui me tiennent à cœur.</p>
+  <div class="chips"><span>Roblox</span><span>Discord</span><span>Flutter</span><span>Web</span><span>Automatisation</span></div>
+  <div class="stats">
+    <div><b data-n="10">0</b><small>projets</small></div>
+    <div><b data-n="5">0</b><small>technologies</small></div>
+    <div><b data-n="100">0</b><small>% passion</small></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h3 class="t rv">Mes <span>projets</span></h3>
+  <div class="grid">
+    <div class="card rv tilt" data-more="Bot Discord multifonctions développé en Python : modération (ban, kick, mute), système de tickets, logs de messages, panels suggestions et bugs, commande /info, statistiques et embed de statut en ligne / hors ligne.">
+      <div class="i">🤖</div><h4>PulseBot</h4>
+      <p>Bot Discord multifonctions : modération, tickets, logs, suggestions et statut en temps réel.</p>
+      <div class="chips"><span>Python</span><span>discord.py</span></div>
+      <div class="lk"><a href="https://discord.com/oauth2/authorize?client_id=1574018254240878714&amp;permissions=8&amp;integration_type=0&amp;scope=bot" target="_blank" rel="noopener">➕ Ajouter le bot</a><a href="https://discord.gg/94HH3vwgs8" target="_blank" rel="noopener">💬 Support</a></div>
+      <small class="more">Cliquer pour en savoir plus ›</small>
+    </div>
+    <div class="card rv tilt" data-more="Site de compte à rebours jusqu’à mon anniversaire : fond violet et noir animé, temps affiché en grand et mis à jour en direct, avec un panneau admin protégé par un code pour tout configurer.">
+      <div class="i">🎂</div><h4>Site anniversaire</h4>
+      <p>Compte à rebours animé avec panneau admin protégé par code.</p>
+      <div class="chips"><span>React</span><span>JS</span></div>
+      <div class="lk"><em>🔗 Lien bientôt</em></div>
+      <small class="more">Cliquer pour en savoir plus ›</small>
+    </div>
+    <div class="card rv soon"><div class="i">🚧</div><h4>Prochainement</h4><p>De nouveaux projets arrivent…</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h3 class="t rv">Mes <span>compétences</span></h3>
+  <div class="sk rv"><div class="l"><span>Roblox / Luau</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+  <div class="sk rv"><div class="l"><span>Python / Discord</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+  <div class="sk rv"><div class="l"><span>HTML / CSS / JS</span><span>75%</span></div><div class="bar"><i data-w="75"></i></div></div>
+  <div class="sk rv"><div class="l"><span>Flutter</span><span>60%</span></div><div class="bar"><i data-w="60"></i></div></div>
+</section>
+
+<section id="contact" class="rv">
+  <h3 class="t">Me <span>contacter</span></h3>
+  <p style="color:var(--mut)">Un projet, une question ? Écris-moi !</p>
+  <div class="links">
+    <a href="#" id="dc">💬 Discord · darkflux0979</a>
+    <a href="https://www.tiktok.com/@cancer06790" target="_blank" rel="noopener">🎵 TikTok</a>
+  </div>
+</section>
+
+<footer>© 2026 Darkflux – Fait avec ❤️ et beaucoup de code</footer>
+
+<div id="modal"><div class="box"><button class="x" aria-label="Fermer">✕</button><div id="mb"></div></div></div>
+<div id="toast"></div>
+<button id="top" aria-label="Haut de page">↑</button>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+
+// Thème clair / sombre
+let th="dark";
+try{th=localStorage.getItem("th")||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark")}catch(e){}
+function setTh(t){th=t;document.documentElement.dataset.theme=t;$("#theme").textContent=t==="dark"?"🌙":"☀️";try{localStorage.setItem("th",t)}catch(e){}}
+setTh(th);
+$("#theme").onclick=()=>setTh(th==="dark"?"light":"dark");
+
+// Machine à écrire
+const words=["des jeux Roblox","des bots Discord","des applis mobiles","des sites animés"];
+let w=0,c=0,del=false;const el=$("#typed");
+function type(){
+  const cur=words[w];
+  el.textContent=cur.slice(0,del?--c:++c);
+  let t=del?40:90;
+  if(!del&&c===cur.length){del=true;t=1400}
+  else if(del&&c===0){del=false;w=(w+1)%words.length;t=300}
+  setTimeout(type,t);
+}
+type();
+
+// Apparition au scroll + barres + compteurs
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add("on");
+  e.target.querySelectorAll("[data-w]").forEach(b=>b.style.width=b.dataset.w+"%");
+  e.target.querySelectorAll("[data-n]").forEach(n=>{
+    const max=+n.dataset.n;let v=0;
+    const id=setInterval(()=>{v+=Math.ceil(max/40);if(v>=max){v=max;clearInterval(id)}n.textContent=v},35);
+  });
+  io.unobserve(e.target);
+}),{threshold:.2});
+$$(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%3)*0.1+"s";io.observe(e)});
+
+// Cartes : 3D + lueur qui suit la souris
+$$(".tilt,.soon").forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    card.style.setProperty("--mx",x*100+"%");card.style.setProperty("--my",y*100+"%");
+    if(card.classList.contains("tilt"))card.style.transform=`perspective(700px) rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*12}deg) translateY(-6px)`;
+  });
+  card.addEventListener("mouseleave",()=>card.style.transform="");
+});
+
+// Fenêtre de détails au clic sur une carte
+const modal=$("#modal");
+$$(".card[data-more]").forEach(card=>card.addEventListener("click",e=>{
+  if(e.target.closest("a"))return;
+  $("#mb").innerHTML=`<div class="i">${card.querySelector(".i").textContent}</div><h4>${card.querySelector("h4").textContent}</h4><p>${card.dataset.more}</p><div class="chips">${card.querySelector(".chips").innerHTML}</div><div class="lk">${card.querySelector(".lk").innerHTML}</div>`;
+  modal.classList.add("on");
+}));
+modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".x"))modal.classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("on")});
+
+// Notification + copie du pseudo Discord
+let tt;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2500)}
+$("#dc").onclick=e=>{
+  e.preventDefault();
+  const v="darkflux0979",done=ok=>toast(ok?"✅ Pseudo Discord copié : "+v:"Pseudo Discord : "+v);
+  try{navigator.clipboard.writeText(v).then(()=>done(true),()=>done(false))}catch(_){done(false)}
+};
+
+// Barre de progression + bouton retour en haut
+addEventListener("scroll",()=>{
+  const h=document.documentElement;
+  $("#pg").style.width=scrollY/(h.scrollHeight-innerHeight)*100+"%";
+  $("#top").classList.toggle("show",scrollY>500);
+});
+$("#top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+// Lueur qui suit la souris
+const glow=$("#glow");
+addEventListener("mousemove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px"});
+
+// Particules + explosion au clic
+const cv=$("#bg"),ctx=cv.getContext("2d");
+let W,H,ps=[],bs=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(90,W/12)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+addEventListener("resize",size);size();
+addEventListener("click",e=>{for(let i=0;i<16;i++){const a=Math.random()*6.28,s=1+Math.random()*3;bs.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1})}});
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  ps.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.fillStyle="rgba(124,92,255,.8)";
+    ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,7);ctx.fill();
+    for(let j=i+1;j<ps.length;j++){
+      const q=ps[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<110){ctx.strokeStyle=`rgba(0,224,198,${.25*(1-d/110)})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+    }
+  });
+  bs=bs.filter(b=>b.l>0);
+  bs.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.l-=.025;ctx.fillStyle=`rgba(0,224,198,${b.l})`;ctx.beginPath();ctx.arc(b.x,b.y,2.5*b.l,0,7);ctx.fill()});
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

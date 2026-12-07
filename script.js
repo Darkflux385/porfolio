@@ -129,7 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Génère dynamiquement les boutons de filtre à partir des logiciels présents sur les cartes
     const filterContainer = document.getElementById('projectFilters');
     const cards = document.querySelectorAll('.project-card');
     if (filterContainer) {

@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Barre de progression + navbar compacte au scroll
     const progressBar = document.getElementById('scrollProgress');
     const topbar = document.getElementById('topbar');
     window.addEventListener('scroll', () => {
@@ -9,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
         topbar?.classList.toggle('scrolled', window.scrollY > 30);
     }, { passive: true });
 
-    // 2. Fond particules interactives sur Canvas
     const canvas = document.getElementById('bgCanvas');
     if (canvas) {
         const ctx = canvas.getContext('2d');
@@ -76,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
         draw();
     }
 
-    // 3. Apparition au scroll
     const scrollEls = document.querySelectorAll('.anim-scroll');
     const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -90,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.12 });
     scrollEls.forEach((el) => io.observe(el));
 
-    // 4. Lueur curseur + parallaxe légère sur la sphère Liquid Glass
     const cursorGlow = document.getElementById('cursorGlow');
     const liquidCore = document.querySelector('.liquid-core');
     window.addEventListener('mousemove', (e) => {
@@ -105,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, { passive: true });
 
-    // 5. Boutons magnétiques
     document.querySelectorAll('.magnetic').forEach((btn) => {
         btn.addEventListener('mousemove', (e) => {
             const r = btn.getBoundingClientRect();
@@ -118,7 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 6. Inclinaison 3D + reflet sur cartes
     document.querySelectorAll('.tilt-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
@@ -135,16 +129,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 7. Filtres projets
-    const buttons = document.querySelectorAll('.filter-btn');
+    // Génère dynamiquement les boutons de filtre à partir des logiciels présents sur les cartes
+    const filterContainer = document.getElementById('projectFilters');
     const cards = document.querySelectorAll('.project-card');
-    buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            buttons.forEach((b) => b.classList.remove('active'));
+    if (filterContainer) {
+        const seen = new Set();
+        cards.forEach((card) => {
+            const sw = card.dataset.software;
+            const label = card.dataset.tag;
+            if (sw && !seen.has(sw)) {
+                seen.add(sw);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'filter-btn';
+                btn.dataset.filter = sw;
+                btn.textContent = label || sw;
+                filterContainer.appendChild(btn);
+            }
+        });
+
+        filterContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            filterContainer.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
             const filter = btn.dataset.filter;
             cards.forEach((card) => {
-                const match = filter === 'all' || card.dataset.category === filter;
+                const match = filter === 'all' || card.dataset.software === filter;
                 card.classList.toggle('hidden', !match);
                 if (match) {
                     card.classList.remove('visible');
@@ -152,9 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         });
-    });
+    }
 
-    // 8. Modale d'aperçu projet
     const modal = document.getElementById('projectModal');
     const modalTag = document.getElementById('modalTag');
     const modalTitle = document.getElementById('modalTitle');
@@ -187,7 +197,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') closeModal();
     });
 
-    // 9. Toggle Liquid Glass
+    const copyBtn = document.getElementById('copyDiscordBtn');
+    copyBtn?.addEventListener('click', async () => {
+        const tag = copyBtn.dataset.discord || 'darkflux0979';
+        try {
+            await navigator.clipboard.writeText(tag);
+            copyBtn.textContent = `Copié : ${tag}`;
+            setTimeout(() => {
+                copyBtn.textContent = `Discord : ${tag} (Copier)`;
+            }, 1800);
+        } catch {
+            copyBtn.textContent = `Discord : ${tag}`;
+        }
+    });
+
     const glassBtn = document.getElementById('glassToggle');
     let glassOn = true;
     glassBtn?.addEventListener('click', () => {

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DarkFlux — Portfolio</title>
+    <title>FluxGlass — DarkFlux</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -20,17 +20,16 @@
         <div class="topbar-inner">
             <a href="#" class="brand">
                 <span class="brand-pulse"></span>
-                <span>DarkFlux</span>
+                <span>FluxGlass</span>
             </a>
             <nav class="nav">
                 <a href="#projets">Projets</a>
-                <a href="#competences">Compétences</a>
-                <a href="#parcours">Parcours</a>
+                <a href="#a-propos">À propos</a>
                 <a href="#contact">Contact</a>
             </nav>
             <div class="nav-right-actions">
                 <a href="https://guns.lol/darkflux" target="_blank" rel="noopener" class="btn btn-glass magnetic">Réseaux</a>
-                <a href="#contact" class="btn btn-primary magnetic">Contact</a>
+                <button type="button" class="btn btn-primary magnetic copy-discord" data-discord="darkflux0979">Discord</button>
             </div>
         </div>
     </header>
@@ -40,19 +39,19 @@
             <div class="hero-left anim-enter">
                 <div class="pill-badge">
                     <span class="pulse-dot"></span>
-                    <span>DarkFlux • Discord : darkflux0979</span>
+                    <span>DarkFlux</span>
                 </div>
                 <h1>
-                    <span class="line-reveal"><span>DarkFlux</span></span>
-                    <span class="line-reveal"><span class="grad-text">Portfolio.</span></span>
+                    <span class="line-reveal"><span>FluxGlass</span></span>
+                    <span class="line-reveal"><span class="grad-text">par DarkFlux.</span></span>
                 </h1>
                 <p class="bio">
-                    Espace de présentation de mes projets et créations, classés par logiciel.
+                    Je suis DarkFlux. Je conçois des projets web et outils en ligne dans un univers sombre aux effets liquid glass, classés par logiciel.
                 </p>
                 <div class="hero-cta">
                     <a href="#projets" class="btn btn-primary btn-lg magnetic">Voir les projets</a>
-                    <a href="https://guns.lol/darkflux" target="_blank" rel="noopener" class="btn btn-glass btn-lg magnetic">guns.lol/darkflux</a>
-                    <a href="#contact" class="btn btn-glass btn-lg magnetic">Discord</a>
+                    <a href="https://guns.lol/darkflux" target="_blank" rel="noopener" class="btn btn-glass btn-lg magnetic">Réseaux</a>
+                    <button type="button" class="btn btn-glass btn-lg magnetic copy-discord" data-discord="darkflux0979">Discord</button>
                 </div>
             </div>
 
@@ -61,8 +60,8 @@
                     <div class="ring ring-outer"></div>
                     <div class="ring ring-inner"></div>
                     <div class="floating-chip chip-1">⚡ DarkFlux</div>
-                    <div class="floating-chip chip-2">🎨 Liquid Glass</div>
-                    <div class="floating-chip chip-3">🛠️ Projets</div>
+                    <div class="floating-chip chip-2">🫧 Liquid Glass</div>
+                    <div class="floating-chip chip-3">⏱️ Projets</div>
                     <div class="liquid-core">
                         <div class="liquid-glare"></div>
                     </div>
@@ -72,9 +71,8 @@
 
         <section id="projets" class="projects-section">
             <div class="section-head anim-scroll">
-                <span class="kicker">Sélection</span>
-                <h2>Mes <span class="grad-text">projets.</span></h2>
-                <p class="section-note">Classés par logiciel — filtre actif selon la catégorie.</p>
+                <span class="kicker">Projets</span>
+                <h2>Classés par <span class="grad-text">logiciel.</span></h2>
                 <div class="filters" id="projectFilters">
                     <button class="filter-btn active" data-filter="all">Tous</button>
                 </div>
@@ -83,81 +81,74 @@
             <div class="projects-grid">
                 <article class="project-card tone-blue tilt-card anim-scroll"
                          data-software="compte-a-rebours"
-                         data-tag="COMPTE À REBOURS"
-                         data-title="Compte à rebours — monanniv"
-                         data-desc="Projet compte à rebours hébergé sur darkflux385.github.io/monanniv/."
+                         data-tag="Compte à rebours"
+                         data-title="Mon Anniv"
+                         data-desc="Projet de compte à rebours mis en ligne par DarkFlux."
                          data-url="https://darkflux385.github.io/monanniv/">
-                    <div class="card-shine"></div>
-                    <span class="card-kicker">COMPTE À REBOURS</span>
-                    <h3>Compte à rebours — monanniv</h3>
-                    <p>Projet compte à rebours accessible en ligne.</p>
-                    <div class="stack-list">
-                        <span>Compte à rebours</span>
+                    <div class="card-top">
+                        <span class="software-pill">Compte à rebours</span>
+                        <button type="button" class="card-preview-btn">Aperçu</button>
                     </div>
-                    <div class="card-actions">
-                        <button type="button" class="card-preview-btn">Aperçu rapide</button>
-                        <a href="https://darkflux385.github.io/monanniv/" target="_blank" rel="noopener" class="card-link">Ouvrir →</a>
-                    </div>
+                    <h3>Mon Anniv</h3>
+                    <p>Compte à rebours en ligne dédié à un anniversaire, publié sur GitHub Pages.</p>
+                    <a href="https://darkflux385.github.io/monanniv/" target="_blank" rel="noopener" class="card-open">Accéder au projet →</a>
                 </article>
 
                 <article class="project-card tone-purple tilt-card anim-scroll"
                          data-software="compte-a-rebours"
-                         data-tag="COMPTE À REBOURS"
-                         data-title="Compte à rebours — bot"
-                         data-desc="Projet compte à rebours hébergé sur darkflux385.github.io/bot/."
+                         data-tag="Compte à rebours"
+                         data-title="Bot"
+                         data-desc="Deuxième projet de compte à rebours mis en ligne par DarkFlux."
                          data-url="https://darkflux385.github.io/bot/">
-                    <div class="card-shine"></div>
-                    <span class="card-kicker">COMPTE À REBOURS</span>
-                    <h3>Compte à rebours — bot</h3>
-                    <p>Deuxième projet compte à rebours accessible en ligne.</p>
-                    <div class="stack-list">
-                        <span>Compte à rebours</span>
+                    <div class="card-top">
+                        <span class="software-pill">Compte à rebours</span>
+                        <button type="button" class="card-preview-btn">Aperçu</button>
                     </div>
-                    <div class="card-actions">
-                        <button type="button" class="card-preview-btn">Aperçu rapide</button>
-                        <a href="https://darkflux385.github.io/bot/" target="_blank" rel="noopener" class="card-link">Ouvrir →</a>
-                    </div>
+                    <h3>Bot</h3>
+                    <p>Projet compte à rebours en ligne, également publié sur GitHub Pages.</p>
+                    <a href="https://darkflux385.github.io/bot/" target="_blank" rel="noopener" class="card-open">Accéder au projet →</a>
                 </article>
             </div>
         </section>
 
-        <section id="competences" class="skills-section anim-scroll">
-            <span class="kicker">Savoir-faire</span>
-            <h2>Outils & <span class="grad-text">logiciels.</span></h2>
-            <div class="skills-marquee">
-                <div class="marquee-track">
-                    <span>Compte à rebours</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Compte à rebours</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Logiciel à ajouter</span>
-                    <span>Logiciel à ajouter</span>
+        <section id="a-propos" class="about-section anim-scroll">
+            <span class="kicker">À propos de moi</span>
+            <h2>Qui est <span class="grad-text">DarkFlux ?</span></h2>
+
+            <div class="about-grid">
+                <div class="glass-card about-card">
+                    <h3>Création & univers</h3>
+                    <p>
+                        J'aime développer des interfaces sombres, fluides et animées avec un rendu liquid glass, en mettant en ligne des créations concrètes plutôt que de simples maquettes.
+                    </p>
+                </div>
+                <div class="glass-card about-card">
+                    <h3>Organisation par logiciel</h3>
+                    <p>
+                        Chaque projet est regroupé selon le logiciel ou le type d'outil concerné — à commencer par les comptes à rebours — afin de garder un portfolio lisible et évolutif.
+                    </p>
+                </div>
+                <div class="glass-card about-card">
+                    <h3>Échanges & projets</h3>
+                    <p>
+                        Tu peux consulter mes réseaux ou me contacter directement sur Discord pour discuter d'un projet, d'une idée ou d'une collaboration.
+                    </p>
                 </div>
             </div>
-        </section>
 
-        <section id="parcours" class="timeline-section anim-scroll">
-            <span class="kicker">Parcours</span>
-            <h2>Étapes <span class="grad-text">clés.</span></h2>
             <div class="timeline">
                 <div class="timeline-item">
                     <span class="tl-dot"></span>
                     <div>
-                        <h3>Étape actuelle</h3>
-                        <p>À compléter avec ton activité en cours.</p>
+                        <h3>Mise en ligne de projets web & comptes à rebours</h3>
+                        <p>Création et publication de pages interactives (dont Mon Anniv et Bot) hébergées en ligne.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <span class="tl-dot"></span>
                     <div>
-                        <h3>Étape précédente</h3>
-                        <p>À compléter avec un projet ou une expérience marquante.</p>
+                        <h3>Développement de FluxGlass</h3>
+                        <p>Construction de ce portfolio avec animations, effets de verre et classement par logiciel.</p>
                     </div>
                 </div>
             </div>
@@ -167,28 +158,26 @@
             <div class="glass-card contact-box">
                 <div>
                     <span class="kicker">Contact</span>
-                    <h2>Me <span class="grad-text">contacter.</span></h2>
-                    <p class="contact-sub">Retrouve mon Discord ou tous mes liens sur ma page dédiée.</p>
+                    <h2>Retrouve <span class="grad-text">DarkFlux.</span></h2>
+                    <p class="contact-sub">Clique sur Discord pour copier l'identifiant ou ouvre la page des réseaux.</p>
                 </div>
                 <div class="contact-links">
-                    <button type="button" class="btn btn-primary btn-lg magnetic" id="copyDiscordBtn" data-discord="darkflux0979">
-                        Discord : darkflux0979 (Copier)
-                    </button>
-                    <a href="https://guns.lol/darkflux" target="_blank" rel="noopener" class="btn btn-glass btn-lg magnetic">
-                        guns.lol/darkflux
-                    </a>
+                    <button type="button" class="btn btn-primary btn-lg magnetic copy-discord" data-discord="darkflux0979">Discord</button>
+                    <a href="https://guns.lol/darkflux" target="_blank" rel="noopener" class="btn btn-glass btn-lg magnetic">Réseaux</a>
                 </div>
             </div>
         </section>
     </main>
 
+    <div class="toast" id="copyToast" role="status" aria-live="polite">Identifiant Discord copié</div>
+
     <div class="modal-backdrop" id="projectModal" aria-hidden="true">
         <div class="modal-card glass-card">
             <button type="button" class="modal-close" id="modalClose" aria-label="Fermer">✕</button>
-            <span class="card-kicker" id="modalTag"></span>
+            <span class="software-pill" id="modalTag"></span>
             <h3 id="modalTitle"></h3>
             <p id="modalDesc"></p>
-            <a href="#" id="modalUrl" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir le lien</a>
+            <a href="#" id="modalUrl" target="_blank" rel="noopener" class="btn btn-primary">Ouvrir le projet</a>
         </div>
     </div>
 

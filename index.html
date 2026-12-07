@@ -3,130 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio — Développeur & Créatif</title>
+    <title>Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="cursor-glow" id="cursorGlow"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
 
     <header class="topbar">
         <div class="topbar-inner">
             <a href="#" class="brand">
-                <span class="brand-dot"></span>
-                <span>Mon Portfolio</span>
-                <span class="brand-tag">DEV & CRÉA</span>
+                <span class="brand-pulse"></span>
+                <span>Ton Nom</span>
             </a>
             <nav class="nav">
                 <a href="#projets">Projets</a>
-                <a href="#stats">Chiffres</a>
+                <a href="#parcours">Parcours</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <a href="#contact" class="btn btn-primary">Me contacter</a>
+            <a href="#contact" class="btn btn-primary">Contact</a>
         </div>
     </header>
 
     <main class="container">
-        <section class="hero reveal">
-            <div class="status-badge">
-                <span class="live-dot"></span>
-                Disponible pour projets & collaborations
+        <section class="hero anim-enter">
+            <div class="pill-badge">
+                <span class="pulse-dot"></span>
+                <span>Statut à renseigner</span>
             </div>
             <h1>
-                Je conçois des apps<br>
-                <span class="grad-text">rapides et soignées.</span>
+                Titre principal<br>
+                <span class="grad-text">à personnaliser.</span>
             </h1>
             <p class="bio">
-                Développeur et créatif orienté interfaces fluides, outils sur-mesure et expériences web modernes.
+                Courte présentation de ce que tu fais, tes domaines et ce que tu aimes créer.
             </p>
             <div class="hero-cta">
-                <a href="#projets" class="btn btn-primary btn-lg">Voir mes projets</a>
-                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-glass btn-lg">GitHub</a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-glass btn-lg">LinkedIn</a>
+                <a href="#projets" class="btn btn-primary btn-lg">Voir les projets</a>
+                <a href="#contact" class="btn btn-glass btn-lg">Me contacter</a>
             </div>
         </section>
 
-        <section id="stats" class="stats-section reveal">
-            <div class="glass-card stats-bar">
-                <div class="stat-box">
-                    <div class="stat-val" data-target="18">0</div>
-                    <div class="stat-lbl">projets livrés</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-val" data-target="4">0</div>
-                    <div class="stat-lbl">ans de pratique</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-val" data-target="12">0</div>
-                    <div class="stat-lbl">stacks maîtrisées</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-val" data-target="99">0</div>
-                    <div class="stat-lbl">% satisfaction</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projets" class="projects-section reveal">
-            <div class="section-head">
-                <span class="kicker">Sélection</span>
-                <h2>Ce que je <span class="grad-text">construis.</span></h2>
+        <section id="projets" class="projects-section">
+            <div class="section-head anim-scroll">
+                <span class="kicker">Projets</span>
+                <h2>Mes <span class="grad-text">réalisations.</span></h2>
                 <div class="filters">
-                    <button class="filter-btn active" data-filter="all">Tous</button>
-                    <button class="filter-btn" data-filter="web">Web</button>
-                    <button class="filter-btn" data-filter="outil">Outils</button>
-                    <button class="filter-btn" data-filter="ui">UI</button>
+                    <button class="filter-btn active" data-filter="all">Tout</button>
+                    <button class="filter-btn" data-filter="cat-a">Catégorie A</button>
+                    <button class="filter-btn" data-filter="cat-b">Catégorie B</button>
                 </div>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card tone-blue" data-category="web">
-                    <span class="card-kicker">WEB & APPS</span>
-                    <h3>Panel de gestion & logs temps réel</h3>
-                    <p>Interface sombre modulaire avec gestion des rôles, statistiques en direct et alertes.</p>
+                <article class="project-card tone-blue tilt-card anim-scroll" data-category="cat-a">
+                    <div class="card-shine"></div>
+                    <span class="card-kicker">CATÉGORIE A</span>
+                    <h3>Nom du projet 1</h3>
+                    <p>Description réelle de ce que fait le projet, sans chiffres inventés.</p>
                     <div class="stack-list">
-                        <span>HTML / CSS</span>
-                        <span>JavaScript</span>
-                        <span>API</span>
+                        <span>Outil 1</span>
+                        <span>Outil 2</span>
                     </div>
-                    <a href="#contact" class="card-link">Discuter d'un projet similaire →</a>
+                    <a href="#" class="card-link">Lien vers le projet →</a>
                 </article>
 
-                <article class="project-card tone-purple" data-category="outil">
-                    <span class="card-kicker">OUTIL & AUTOMATISATION</span>
-                    <h3>Workflow & suivi de tâches</h3>
-                    <p>Système clair pour organiser des actions répétitives et garder une vue d'ensemble.</p>
+                <article class="project-card tone-purple tilt-card anim-scroll" data-category="cat-b">
+                    <div class="card-shine"></div>
+                    <span class="card-kicker">CATÉGORIE B</span>
+                    <h3>Nom du projet 2</h3>
+                    <p>Description réelle du deuxième projet ou de ce que tu as appris dessus.</p>
                     <div class="stack-list">
-                        <span>Scripts</span>
-                        <span>Webhooks</span>
-                        <span>Dashboard</span>
+                        <span>Outil 1</span>
+                        <span>Outil 3</span>
                     </div>
-                    <a href="#contact" class="card-link">Discuter d'un projet similaire →</a>
+                    <a href="#" class="card-link">Lien vers le projet →</a>
                 </article>
 
-                <article class="project-card tone-cyan" data-category="ui">
-                    <span class="card-kicker">UI / INTERFACE</span>
-                    <h3>Design system dark & verre dépoli</h3>
-                    <p>Composants réactifs, micro-interactions fluides et hiérarchie visuelle soignée.</p>
+                <article class="project-card tone-cyan tilt-card anim-scroll" data-category="cat-a">
+                    <div class="card-shine"></div>
+                    <span class="card-kicker">CATÉGORIE A</span>
+                    <h3>Nom du projet 3</h3>
+                    <p>Description réelle du troisième projet, expérimentation ou contribution.</p>
                     <div class="stack-list">
-                        <span>CSS</span>
-                        <span>Animations</span>
-                        <span>UX</span>
+                        <span>Outil 2</span>
+                        <span>Outil 4</span>
                     </div>
-                    <a href="#contact" class="card-link">Discuter d'un projet similaire →</a>
+                    <a href="#" class="card-link">Lien vers le projet →</a>
                 </article>
             </div>
         </section>
 
-        <section id="contact" class="contact-section reveal">
+        <section id="parcours" class="timeline-section anim-scroll">
+            <span class="kicker">Parcours</span>
+            <h2>Ce sur quoi je <span class="grad-text">travaille.</span></h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="tl-dot"></span>
+                    <div>
+                        <h3>Étape ou rôle actuel</h3>
+                        <p>Ce que tu fais en ce moment et ce que tu approfondis.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="tl-dot"></span>
+                    <div>
+                        <h3>Expérience ou projet précédent</h3>
+                        <p>Ce que tu as réalisé et ce que ça t'a apporté.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section anim-scroll">
             <div class="glass-card contact-box">
                 <div>
-                    <span class="kicker">Contact direct</span>
-                    <h2>On lance ton <span class="grad-text">prochain projet ?</span></h2>
-                    <p class="contact-sub">Un site, un outil ou une refonte : envoie ton message directement par mail.</p>
-                    <a href="mailto:ton.email@exemple.com" class="btn btn-primary btn-lg">Écrire par e-mail</a>
+                    <span class="kicker">Contact</span>
+                    <h2>Discutons de <span class="grad-text">ton idée.</span></h2>
+                    <p class="contact-sub">Tu peux me joindre directement par e-mail ou via mes réseaux.</p>
+                    <a href="mailto:contact@exemple.com" class="btn btn-primary btn-lg">Envoyer un e-mail</a>
                 </div>
             </div>
         </section>
